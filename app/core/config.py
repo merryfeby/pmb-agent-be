@@ -9,9 +9,12 @@ class Settings(BaseSettings):
 
   GEMINI_API_KEY: str
 
+  SECRET_KEY: str
+
   DATABASE_URL: str
   SUPABASE_URL: str
   SUPABASE_KEY: str
+  SUPABASE_BUCKET_NAME: str
 
   class Config:
     env_file = ".env"
