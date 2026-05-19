@@ -1,10 +1,10 @@
 from sqlalchemy import (
-    Column,
-    Integer,
-    TIMESTAMP,
-    Text,
-    ForeignKey,
-    func
+  Column,
+  Integer,
+  TIMESTAMP,
+  Text,
+  ForeignKey,
+  func
 )
 
 from sqlalchemy.dialects.postgresql import JSONB
@@ -22,7 +22,7 @@ class DocumentChunk(Base):
     ForeignKey("documents.doc_id", ondelete="CASCADE")
   )
   chunk_text = Column(Text, nullable=False)
-  embedding = Column(Vector(768))
+  embedding = Column(Vector(3072))
   chunk_order = Column(Integer)
   chunk_metadata = Column(JSONB, default={})
   created_at = Column(TIMESTAMP, server_default=func.now(), nullable=False)

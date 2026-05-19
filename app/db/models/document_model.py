@@ -18,7 +18,6 @@ class Document(Base):
   doc_id = Column(Integer, primary_key=True, index=True)
   title = Column(String(500), nullable=False)
   type = Column(String(20))
-  category = Column(String(100))
   file_path = Column(Text)
   file_size = Column(BigInteger)
   status = Column(Integer, default=1)

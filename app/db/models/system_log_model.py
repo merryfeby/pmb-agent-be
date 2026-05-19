@@ -1,11 +1,11 @@
 from sqlalchemy import (
-    Column,
-    Integer,
-    String,
-    Text,
-    TIMESTAMP,
-    ForeignKey,
-    func
+  Column,
+  Integer,
+  String,
+  Text,
+  TIMESTAMP,
+  ForeignKey,
+  func
 )
 
 from app.db.session import Base

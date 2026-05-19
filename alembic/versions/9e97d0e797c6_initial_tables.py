@@ -106,7 +106,6 @@ def upgrade() -> None:
     sa.Column('doc_id', sa.Integer(), nullable=False),
     sa.Column('title', sa.String(length=500), nullable=False),
     sa.Column('type', sa.String(length=20), nullable=True),
-    sa.Column('category', sa.String(length=100), nullable=True),
     sa.Column('file_path', sa.Text(), nullable=True),
     sa.Column('file_size', sa.BigInteger(), nullable=True),
     sa.Column('status', sa.Integer(), nullable=True),
@@ -179,7 +178,7 @@ def upgrade() -> None:
     sa.Column('chunk_id', sa.Integer(), nullable=False),
     sa.Column('doc_id', sa.Integer(), nullable=True),
     sa.Column('chunk_text', sa.Text(), nullable=False),
-    sa.Column('embedding', Vector(dim=768), nullable=True),
+    sa.Column('embedding', Vector(dim=3072), nullable=True),
     sa.Column('chunk_order', sa.Integer(), nullable=True),
     sa.Column('chunk_metadata', postgresql.JSONB(astext_type=sa.Text()), nullable=True),
     sa.Column(
