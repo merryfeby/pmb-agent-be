@@ -4,6 +4,7 @@ from typing import Optional
 class UserRegisterRequest(BaseModel):
   full_name: str  
   email: EmailStr
+  username: str
   password: str
   confirm_password: str
 

@@ -2,6 +2,7 @@ from datetime import datetime, timedelta
 from passlib.context import CryptContext
 from google.oauth2 import id_token
 from google.auth.transport import requests
+import requests
 from jose import jwt
 import os
 
@@ -25,7 +26,18 @@ def create_access_token(data: dict):
   return encoded_jwt
 def verify_google_token(token: str):
   try:
-    idinfo = id_token.verify_oauth2_token(token, requests.Request())
-    return idinfo
+    response = requests.get(
+      "https://www.googleapis.com/oauth2/v3/userinfo",
+      headers={"Authorization": f"Bearer {token}"}
+    )
+    if response.status_code != 200:
+      print(f"[Google Auth Error] Invalid Token. Response: {response.text}")
+      return None
+    user_info = response.json()
+    return {
+      "email": user_info.get("email"),  
+      "name": user_info.get("name")
+    }
   except Exception as e:
+    print(f"[Google Auth Exception] {str(e)}")
     return None

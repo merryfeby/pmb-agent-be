@@ -32,7 +32,11 @@ def admin_login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = 
 def user_login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
       
 	user = db.query(User).filter(User.email == form_data.username).first()
-	if not user or not verify_password(form_data.password, user.password):
+	if not user:
+		raise HTTPException(status_code=401, detail="Invalid email or password")
+	if user.password == "" or user.password is None:
+		raise HTTPException(status_code=400, detail="Please use 'Continue with Google' to login to this account")
+	if not verify_password(form_data.password, user.password):
 		raise HTTPException(status_code=401, detail="Invalid email or password")
 	if user.role != 2:
 		raise HTTPException(status_code=403, detail="Access denied. Please login through the Admin portal.")
@@ -55,6 +59,9 @@ def user_register(data: UserRegisterRequest, db: Session = Depends(get_db)):
 	existing_email = db.query(User).filter(User.email == data.email).first()
 	if existing_email:
 		raise HTTPException(status_code=400, detail="Email is already registered")
+	existing_username = db.query(User).filter(User.username == data.username).first()
+	if existing_username:
+		raise HTTPException(status_code=400, detail="Username is already taken")
 
 	new_user = User(
 		name=data.full_name,
@@ -95,7 +102,7 @@ def google_auth(data: GoogleAuthRequest, db: Session = Depends(get_db)):
 		db.refresh(user)
 
 	if user.role != 2:
-		raise HTTPException(status_code=403, detail="Access denied. Admin accounts cannot login through the User portal.")
+		raise HTTPException(status_code=403, detail="Access denied. Admin accounts cannot login through the User portal")
 
 	access_token = create_access_token(data={"sub": str(user.user_id), "role": user.role})
 	return {
