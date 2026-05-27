@@ -17,7 +17,6 @@ else:
   client = None
 
 def native_chunking(text: str, chunk_size: int = 1000, overlap: int = 200):
-  # fixed sized chunking, simple chunking method to split text into chunks of a specified size with some overlap
   chunks = []
   start = 0
   text_len = len(text)
@@ -60,13 +59,13 @@ async def process_data_ingestion(doc_id: int, file_content: bytes, doc_type: str
     elif doc_type.startswith("image/"):
       print(f"[Ingestion] Mengirim gambar Dokumen ID {doc_id} ke Gemini untuk Vision OCR...")
       response_ocr = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash",
         contents=[
           types.Part.from_bytes(
             data=file_content,
             mime_type=doc_type
           ),
-          "Ekstrak seluruh teks berserta angka yang ada di dalam gambar ini secara akurat. Jangan memberikan penjelasan, komentar, atau intro apa pun. Langsung berikan teks hasil ekstraksinya saja."
+          "Ekstrak seluruh teks berserta angka yang ada di dalam gambar ini secara akurat. Jangan memberikan penjelasan, komentar, atau intro apa pun. Langsung berikan teks hasil ekstraksinya saja"
         ]
       )
       

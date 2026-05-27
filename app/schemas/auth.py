@@ -17,3 +17,5 @@ class TokenResponse(BaseModel):
   role: int
   user_id: int
   name: str
+  email: str
+  avatar_url: Optional[str] = None

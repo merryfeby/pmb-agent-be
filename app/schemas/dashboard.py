@@ -48,7 +48,7 @@ class UpdatedDocItem(BaseModel):
 class DashboardResponse(BaseModel):
   statsOverview: StatsOverview
   agentPerformance: AgentPerformance
-  chartData: Dict[str, List[Dict[str, Any]]]  # Dictionary dinamis untuk chart
+  chartData: Dict[str, List[Dict[str, Any]]] 
   mostAsked: List[MostAskedItem]
   recentQueries: List[RecentQueryItem]
   recentDocs: List[RecentDocItem]

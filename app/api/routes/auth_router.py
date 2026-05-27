@@ -47,7 +47,9 @@ def user_login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = D
 		"token_type": "bearer", 
 		"role": user.role, 
 		"user_id": user.user_id, 
-		"name": user.name
+		"name": user.name,
+		"email": user.email,
+		"avatar_url": user.avatar_url
 	}
 
 # --- REGISTER USER (MANUAL) ---
@@ -85,6 +87,7 @@ def google_auth(data: GoogleAuthRequest, db: Session = Depends(get_db)):
 
 	email = google_user.get("email")
 	name = google_user.get("name")
+	avatar_url = google_user.get("picture")
 	
 	user = db.query(User).filter(User.email == email).first()
 
@@ -92,7 +95,8 @@ def google_auth(data: GoogleAuthRequest, db: Session = Depends(get_db)):
 		user = User(
 			name=name,
 			email=email,
-			password="", 
+			password="",
+			avatar_url=avatar_url,
 			role=2,
 			email_verified=True,
 			created_at=get_wib_now()
@@ -110,5 +114,7 @@ def google_auth(data: GoogleAuthRequest, db: Session = Depends(get_db)):
 		"token_type": "bearer", 
 		"role": user.role, 
 		"user_id": user.user_id, 
-		"name": user.name
+		"name": user.name,
+		"email": user.email,
+		"avatar_url": user.avatar_url
 	}

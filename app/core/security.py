@@ -1,9 +1,8 @@
 from datetime import datetime, timedelta
 from passlib.context import CryptContext
-from google.oauth2 import id_token
 from google.auth.transport import requests
 import requests
-from jose import jwt
+from jose import jwt,JWTError
 import os
 
 SECRET_KEY = os.getenv("SECRET_KEY")
@@ -24,6 +23,7 @@ def create_access_token(data: dict):
   to_encode.update({"exp": expire})
   encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
   return encoded_jwt
+
 def verify_google_token(token: str):
   try:
     response = requests.get(
@@ -36,8 +36,17 @@ def verify_google_token(token: str):
     user_info = response.json()
     return {
       "email": user_info.get("email"),  
-      "name": user_info.get("name")
+      "name": user_info.get("name"),
+      "picture": user_info.get("picture")
     }
   except Exception as e:
     print(f"[Google Auth Exception] {str(e)}")
+    return None
+
+def verify_token(token: str):
+  try:
+    payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+    return payload
+  except JWTError as e:
+    print(f"[JWT Error] {str(e)}")
     return None
