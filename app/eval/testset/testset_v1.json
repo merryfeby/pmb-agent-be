@@ -1,0 +1,20 @@
+{
+  "version": "v1",
+  "created_date": "2026-05-28",
+  "total_cases": 30,
+  "description": "Test set Agent ADK + Gemini + RAG",
+  "test_cases": [
+    {
+      "id": "tc_001",
+      "question": "",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "",
+      "metadata": {
+        "category": "",
+        "difficulty": "medium",
+        "expected_tools": []
+      }
+    }
+  ]
+}

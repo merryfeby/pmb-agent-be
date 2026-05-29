@@ -1,11 +1,9 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
-from sqlalchemy import func
-from app import db
+from sqlalchemy import func, cast, Integer
 from app.db.session import get_db
-from app.db.models import Document, DocumentActivationHistory, User
+from app.db.models import Document, DocumentActivationHistory, User, ChatMessage, ChatSession, MostAskedQuestion
 from app.schemas.dashboard import DashboardResponse
-from app.utils.helpers import get_wib_now
 
 router = APIRouter()
 router = APIRouter(prefix="/api/admin/dashboard", tags=["Admin Dashboard"])
@@ -49,11 +47,10 @@ def get_dashboard_analytics(db: Session = Depends(get_db)):
       "time": time_str
     })
 
-  # --- DOUBLE JOIN: Ambil data Judul Dokumen DAN Nama Admin ---
   recent_history = db.query(
     DocumentActivationHistory, 
     Document.title, 
-    User.name  # Asumsi field nama di model User adalah 'name' (ubah ke 'username' jika perlu)
+    User.name  
   ).join(
     Document, DocumentActivationHistory.doc_id == Document.doc_id
   ).join(
@@ -86,61 +83,101 @@ def get_dashboard_analytics(db: Session = Depends(get_db)):
       "time": time_str
     })
 
-  total_users_mock = 120 
+  registered_users_count = db.query(User).count()
+  guest_users_count = db.query(func.count(func.distinct(ChatSession.guest_id))).filter(ChatSession.guest_id.isnot(None)).scalar() or 0
+  total_users_count = registered_users_count + guest_users_count
+
+  recent_messages = db.query(ChatMessage.response_time_ms).filter(
+    ChatMessage.response_time_ms.isnot(None),
+    ChatMessage.role == "model"
+  ).order_by(
+    ChatMessage.created_at.desc()
+  ).limit(50).all()
+
+  if recent_messages:
+    avg_ms = sum([m.response_time_ms for m in recent_messages]) / len(recent_messages)
+    avg_response_time_str = f"{avg_ms / 1000:.1f}s"
+  else:
+    avg_response_time_str = "0.0s"
+
+  today_start = func.date_trunc('day', func.now())
+  week_start = func.date_trunc('week', func.now())
+  month_start = func.date_trunc('month', func.now())
+
+  conversations_today = db.query(ChatSession).filter(ChatSession.last_message_at >= today_start).count()
+  conversations_week = db.query(ChatSession).filter(ChatSession.last_message_at >= week_start).count()
+  conversations_month = db.query(ChatSession).filter(ChatSession.last_message_at >= month_start).count()
   
-  agent_performance_mock = {
-    "totalConversations": { "today": 14, "week": 53, "month": 130 },
-    "avgResponseTime": "5.2s",
-    "successRate": "94.5%",
-    "accuracy": "98.2%",
-    "unanswered": { "total": 17, "percentage": "1.3%" }
+  agent_performance = {
+    "totalConversations": { "today": conversations_today, "week": conversations_week, "month": conversations_month },
+    "avgResponseTime": avg_response_time_str,
   }
 
-  chart_data_mock = {
-    "Today": [
-      { "name": '08:00', "uv": 10 }, { "name": '10:00', "uv": 25 }, 
-      { "name": '12:00', "uv": 35 }, { "name": '14:00', "uv": 45 }, 
-      { "name": '16:00', "uv": 20 }, { "name": '18:00', "uv": 5 }, 
-      { "name": '20:00', "uv": 5 }
-    ],
-    "This Week": [
-      { "name": 'Mon', "uv": 110 }, { "name": 'Tue', "uv": 130 }, 
-      { "name": 'Wed', "uv": 160 }, { "name": 'Thu', "uv": 190 }, 
-      { "name": 'Fri', "uv": 140 }, { "name": 'Sat', "uv": 90 }, 
-      { "name": 'Sun', "uv": 70 }
-    ],
-    "This Month": [
-      { "name": 'W1', "uv": 600 }, { "name": 'W2', "uv": 700 }, 
-      { "name": 'W3', "uv": 800 }, { "name": 'W4', "uv": 650 }, 
-      { "name": 'W5', "uv": 490 }
-    ]
+  most_asked_query = db.query(MostAskedQuestion).order_by(
+    MostAskedQuestion.frequency.desc()
+  ).limit(5).all()
+
+  most_asked_list = []
+  for q in most_asked_query:
+    most_asked_list.append({
+      "text": q.question_text,
+      "count": q.frequency
+    })
+
+  today_traffic = db.query(
+    func.to_char(ChatSession.last_message_at, 'HH24:00').label('hour'),
+    func.count(ChatSession.session_id).label('count')
+  ).filter(
+    ChatSession.last_message_at >= today_start
+  ).group_by('hour').order_by('hour').all()
+  
+  today_chart = [{"name": t.hour, "total": t.count} for t in today_traffic]
+  if not today_chart:
+    today_chart = [{"name": "00:00", "total": 0}]
+
+  week_traffic = db.query(
+    func.to_char(ChatSession.last_message_at, 'Dy').label('day'),
+    func.count(ChatSession.session_id).label('count'),
+    func.extract('isodow', ChatSession.last_message_at).label('dow')
+  ).filter(
+    ChatSession.last_message_at >= week_start
+  ).group_by('day', 'dow').order_by('dow').all()
+  
+  week_chart = [{"name": t.day, "total": t.count} for t in week_traffic]
+  if not week_chart:
+    week_chart = [{"name": "Mon", "total": 0}]
+
+  month_traffic = db.query(
+    cast((func.extract('day', ChatSession.last_message_at) - 1) / 7 + 1, Integer).label('w'),
+    func.count(ChatSession.session_id).label('count')
+  ).filter(
+    ChatSession.last_message_at >= month_start
+  ).group_by('w').order_by('w').all()
+  
+  month_chart = [{"name": f"W{t.w}", "total": t.count} for t in month_traffic]
+  if not month_chart:
+    month_chart = [{"name": "W1", "total": 0}]
+
+  chart_data = {
+    "Today": today_chart,
+    "This Week": week_chart,
+    "This Month": month_chart
   }
-
-  most_asked_mock = [
-    { "text": "Berapa biaya spp jurusan Informatika?", "count": 12 }, 
-    { "text": "Kapan batas akhir pendaftaran tahun ini?", "count": 9 }, 
-    { "text": "Apakah ada beasiswa jalur prestasi?", "count": 7 }, 
-    { "text": "Cara daftar online bagaimana?", "count": 6 }, 
-    { "text": "Syarat masuk DKV pakai portofolio apa saja?", "count": 2 }
-  ]
-
-  recent_queries_mock = [
-    { "user": "Budi Santoso", "query": "berapa biaya kuliah sib?", "time": "5 days ago" }, 
-    { "user": "Siti Aminah", "query": "Berapa sks semester 1 sib?", "time": "12 days ago" }
-  ]
 
   return {
     "statsOverview": {
       "totalDocs": total_docs_count,
       "activeDocs": active_docs_count,
       "inactiveDocs": inactive_docs_count,
-      "totalUsers": total_users_mock,
+      "totalUsers": total_users_count,
+      "registeredUsers": registered_users_count,
+      "guestUsers": guest_users_count,
       "lastSync": last_sync_str
     },
-    "agentPerformance": agent_performance_mock,
-    "chartData": chart_data_mock,
-    "mostAsked": most_asked_mock,
-    "recentQueries": recent_queries_mock,
+
+    "agentPerformance": agent_performance,
+    "chartData": chart_data,
+    "mostAsked": most_asked_list,
     "recentDocs": recent_docs_list,
     "lastUpdatedDocs": last_updated_docs_list
   }

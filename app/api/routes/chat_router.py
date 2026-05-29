@@ -47,7 +47,7 @@ async def get_or_create_session(user_id: str, session_id: str) -> None:
  
 
 @router.post("/{session_id}", response_model=ChatInteractionResponse)
-async def chat_endpoint(
+async def get_chat_session(
   session_id: str,
   request: ChatRequest,
   authorization: Optional[str] = Header(None),

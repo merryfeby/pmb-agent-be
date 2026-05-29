@@ -31,15 +31,32 @@ async def process_data_ingestion(doc_id: int, file_content: bytes, doc_type: str
   db = SessionLocal()
   try:
     print(f"[Ingestion] Processing started for Document ID: {doc_id}")
-    
-    # --- Text Extraction ---
     page_chunks = []
     
     if doc_type == "application/pdf":
       doc = fitz.open(stream=file_content, filetype="pdf")
       for page_num, page in enumerate(doc, start=1):
         page_text = page.get_text()
-        if not page_text.strip(): 
+        
+        if not page_text.strip():
+          print(f"[Ingestion] Halaman {page_num} kosong/scan, menggunakan OCR...")
+          pix = page.get_pixmap()
+          img_bytes = pix.tobytes("jpeg")
+          
+          try:
+            response_ocr = client.models.generate_content(
+              model="gemini-3.5-flash",
+              contents=[
+                types.Part.from_bytes(data=img_bytes, mime_type="image/jpeg"),
+                "Ekstrak seluruh teks berserta angka yang ada di dalam gambar ini secara akurat. Jangan memberikan penjelasan, komentar, atau intro apa pun. Langsung berikan teks hasil ekstraksinya saja"
+              ]
+            )
+            page_text = response_ocr.text
+          except Exception as e:
+            print(f"[Ingestion] OCR gagal pada halaman {page_num}: {e}")
+            continue
+
+        if not page_text or not page_text.strip(): 
           continue
         
         chunks = native_chunking(page_text)
@@ -48,7 +65,15 @@ async def process_data_ingestion(doc_id: int, file_content: bytes, doc_type: str
 
     elif doc_type == "application/vnd.openxmlformats-officedocument.wordprocessingml.document" or doc_type == "docx" or doc_type == "doc":
       doc = docx.Document(io.BytesIO(file_content))
-      full_text = "\n".join([para.text for para in doc.paragraphs if para.text.strip()])
+      text_elements = [para.text for para in doc.paragraphs if para.text.strip()]
+      
+      for table in doc.tables:
+        for row in table.rows:
+          for cell in row.cells:
+            if cell.text.strip():
+              text_elements.append(cell.text.strip())
+              
+      full_text = "\n".join(text_elements)
 
       if full_text.strip():
         chunks = native_chunking(full_text)
@@ -61,10 +86,7 @@ async def process_data_ingestion(doc_id: int, file_content: bytes, doc_type: str
       response_ocr = client.models.generate_content(
         model="gemini-3.5-flash",
         contents=[
-          types.Part.from_bytes(
-            data=file_content,
-            mime_type=doc_type
-          ),
+          types.Part.from_bytes(data=file_content, mime_type=doc_type),
           "Ekstrak seluruh teks berserta angka yang ada di dalam gambar ini secara akurat. Jangan memberikan penjelasan, komentar, atau intro apa pun. Langsung berikan teks hasil ekstraksinya saja"
         ]
       )
@@ -93,11 +115,12 @@ async def process_data_ingestion(doc_id: int, file_content: bytes, doc_type: str
     else:
       raise ValueError(f"Format file '{doc_type}' tidak dapat diproses (Tidak didukung).")
 
-    # --- Embedding process with Gemini ---
+    if not page_chunks:
+      raise ValueError("Dokumen berhasil diproses, namun tidak ada teks yang berhasil diekstrak (Kosong).")
+
     records_to_insert = []
     
     for index, item in enumerate(page_chunks):
-      # change text to embedding vector using Gemini API
       response = client.models.embed_content(
         model="gemini-embedding-2",
         contents=item["text"],
@@ -115,7 +138,6 @@ async def process_data_ingestion(doc_id: int, file_content: bytes, doc_type: str
         "chunk_metadata": metadata_payload
       })
 
-    # --- Storage to Supabase ---
     if records_to_insert:
       BATCH_SIZE = 25
       total_records = len(records_to_insert)
@@ -125,7 +147,6 @@ async def process_data_ingestion(doc_id: int, file_content: bytes, doc_type: str
           
       print(f"[Ingestion] {total_records} vectors successfully ingested into Supabase")
 
-    # --- Update Document Status ---
     db_doc = db.query(Document).filter(Document.doc_id == doc_id).first()
     if db_doc:
       db_doc.processing_status = "completed"

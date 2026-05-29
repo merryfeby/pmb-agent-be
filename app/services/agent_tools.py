@@ -1,5 +1,4 @@
 import os
-import difflib
 from google import genai
 from google.genai import types
 from google.adk.tools import ToolContext
@@ -7,6 +6,7 @@ from sqlalchemy import func
 from app.db.session import SessionLocal
 from app.db.models.document_chunk_model import DocumentChunk
 from app.db.models.most_asked_question_model import MostAskedQuestion
+from app.db.models.document_model import Document
 import asyncio
 from google.genai import types
 from sqlalchemy import select
@@ -40,6 +40,11 @@ async def search_knowledge_base(tool_context: ToolContext, queries: list[str]) -
 			with SessionLocal() as db:
 				return (
 				db.query(DocumentChunk)
+				.join(DocumentChunk.document)                   
+					.filter(
+						Document.status == 1,                        
+						Document.deleted_at.is_(None)
+					)
 				.options(selectinload(DocumentChunk.document))
 				.order_by(DocumentChunk.embedding.cosine_distance(query_vector))
 				.limit(3).all())

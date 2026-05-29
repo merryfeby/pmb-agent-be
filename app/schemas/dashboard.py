@@ -1,13 +1,13 @@
 from pydantic import BaseModel
 from typing import List, Dict, Any, Optional
 
-# --- SUB-SCHEMAS ---
-
 class StatsOverview(BaseModel):
   totalDocs: int
   activeDocs: int
   inactiveDocs: int
   totalUsers: int
+  registeredUsers: int
+  guestUsers: int
   lastSync: str
 
 class ConversationsStat(BaseModel):
@@ -22,18 +22,10 @@ class UnansweredStat(BaseModel):
 class AgentPerformance(BaseModel):
   totalConversations: ConversationsStat
   avgResponseTime: str
-  successRate: str
-  accuracy: str
-  unanswered: UnansweredStat
 
 class MostAskedItem(BaseModel):
   text: str
   count: int
-
-class RecentQueryItem(BaseModel):
-  user: str
-  query: str
-  time: str
 
 class RecentDocItem(BaseModel):
   title: str
@@ -50,6 +42,5 @@ class DashboardResponse(BaseModel):
   agentPerformance: AgentPerformance
   chartData: Dict[str, List[Dict[str, Any]]] 
   mostAsked: List[MostAskedItem]
-  recentQueries: List[RecentQueryItem]
   recentDocs: List[RecentDocItem]
   lastUpdatedDocs: List[UpdatedDocItem]
