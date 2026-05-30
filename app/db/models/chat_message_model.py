@@ -27,7 +27,6 @@ class ChatMessage(Base):
   prompt_tokens = Column(Integer)
   completion_tokens = Column(Integer)
   sources = Column(JSONB)
-  is_answered = Column(Boolean, default=True)
   created_at = Column(TIMESTAMP, server_default=func.now(), nullable=False)
   
   session = relationship(

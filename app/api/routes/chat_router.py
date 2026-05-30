@@ -170,14 +170,10 @@ async def get_chat_session(
               f"[TIMER] agent_reply: {(time.perf_counter() - t_agent)*1000:.0f}ms"
             )
 
-          if hasattr(event, "model_response") and getattr(
-            event.model_response, "usage_metadata", None
-          ):
-            usage = event.model_response.usage_metadata
+          if hasattr(event, "usage_metadata") and event.usage_metadata:
+            usage = event.usage_metadata
             prompt_tokens = getattr(usage, "prompt_token_count", 0) or 0
-            completion_tokens = (
-                getattr(usage, "candidates_token_count", 0) or 0
-            )
+            completion_tokens = getattr(usage, "candidates_token_count", 0) or 0
 
       print(
         f"[TIMER] agent_total: {(time.perf_counter() - t_agent)*1000:.0f}ms"

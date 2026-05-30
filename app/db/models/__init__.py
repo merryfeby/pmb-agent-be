@@ -3,7 +3,5 @@ from .document_model import Document
 from .document_chunk_model import DocumentChunk
 from .chat_session_model import ChatSession
 from .chat_message_model import ChatMessage
-from .system_log_model import SystemLog
 from .most_asked_question_model import MostAskedQuestion
-from .test_result_model import TestResult
 from .document_activation_history_model import DocumentActivationHistory
