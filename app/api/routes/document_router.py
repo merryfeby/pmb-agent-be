@@ -10,7 +10,6 @@ from typing import Optional
 from app.schemas.document import DocumentResponse, DocumentListResponse, DocumentDetailResponse, DocumentUpdateRequest
 from app.services.ingestion_service import process_data_ingestion
 from app.utils.helpers import byte_formatter, get_wib_now
-from datetime import datetime
 
 router = APIRouter(prefix="/api/admin/documents", tags=["Admin Documents"])
 
@@ -164,7 +163,6 @@ def update_document(
   doc.title = payload.title
   doc.type = payload.type
   doc.status = payload.status
-  doc.updated_at = get_wib_now()
   
   db.commit()
   return {"status": "success", "message": "Document updated successfully"}

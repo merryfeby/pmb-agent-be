@@ -34,6 +34,8 @@ def user_login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = D
 	user = db.query(User).filter(User.email == form_data.username).first()
 	if not user:
 		raise HTTPException(status_code=401, detail="Invalid email or password")
+	if user.status == 0:
+		raise HTTPException(status_code=403, detail="Your account has been suspended")
 	if user.password == "" or user.password is None:
 		raise HTTPException(status_code=400, detail="Please use 'Continue with Google' to login to this account")
 	if not verify_password(form_data.password, user.password):
@@ -104,6 +106,9 @@ def google_auth(data: GoogleAuthRequest, db: Session = Depends(get_db)):
 		db.add(user)
 		db.commit()
 		db.refresh(user)
+	else :
+		if user.status == 0:
+			raise HTTPException(status_code=403, detail="Your account has been suspended")
 
 	if user.role != 2:
 		raise HTTPException(status_code=403, detail="Access denied. Admin accounts cannot login through the User portal")

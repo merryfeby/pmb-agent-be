@@ -36,7 +36,7 @@ class ChatSession(Base):
   started_at = Column(TIMESTAMP, server_default=func.now())
   last_message_at = Column(TIMESTAMP, server_default=func.now())
   ended_at = Column(TIMESTAMP)
-  total_messages = Column(Integer, default=0)
+  total_messages = Column(Integer, nullable=False, default=0)
 
   user = relationship(
     "User", 

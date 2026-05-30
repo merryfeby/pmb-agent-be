@@ -1,11 +1,11 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from sqlalchemy import func, cast, Integer
+from datetime import datetime, timedelta 
 from app.db.session import get_db
 from app.db.models import Document, DocumentActivationHistory, User, ChatMessage, ChatSession, MostAskedQuestion
 from app.schemas.dashboard import DashboardResponse
 
-router = APIRouter()
 router = APIRouter(prefix="/api/admin/dashboard", tags=["Admin Dashboard"])
 
 @router.get("/", response_model=DashboardResponse)
@@ -27,9 +27,12 @@ def get_dashboard_analytics(db: Session = Depends(get_db)):
   max_updated = db.query(func.max(Document.updated_at)).scalar()
   max_deleted = db.query(func.max(Document.deleted_at)).scalar()
 
-  all_times = [t for t in [max_created, max_updated, max_deleted] if t is not None]
+  if max_updated is not None:
+    max_updated = max_updated + timedelta(hours=7)
 
+  all_times = [t for t in [max_created, max_updated, max_deleted] if t is not None]
   last_sync_str = "No data available"
+
   if all_times:
     latest_time = max(all_times)
     last_sync_str = latest_time.strftime("%Y-%m-%d %H:%M WIB")
@@ -40,7 +43,7 @@ def get_dashboard_analytics(db: Session = Depends(get_db)):
   
   recent_docs_list = []
   for doc in recent_docs_query:
-    time_str = doc.created_at.strftime("%Y-%m-%d") if doc.created_at else "-"
+    time_str = (doc.created_at + timedelta(hours=7)).strftime("%Y-%m-%d") if doc.created_at else "-"
     recent_docs_list.append({
       "title": doc.title,
       "type": doc.type,
@@ -75,7 +78,7 @@ def get_dashboard_analytics(db: Session = Depends(get_db)):
       action_text = hist.action
 
     msg = f'Document "{doc_title}" was {action_text} by {admin_name}'
-    time_str = hist.timestamp.strftime("%Y-%m-%d %H:%M") if hist.timestamp else "-"
+    time_str = (hist.timestamp + timedelta(hours=7)).strftime("%Y-%m-%d %H:%M") if hist.timestamp else "-"
     
     last_updated_docs_list.append({
       "type": log_type,
@@ -100,13 +103,20 @@ def get_dashboard_analytics(db: Session = Depends(get_db)):
   else:
     avg_response_time_str = "0.0s"
 
-  today_start = func.date_trunc('day', func.now())
-  week_start = func.date_trunc('week', func.now())
-  month_start = func.date_trunc('month', func.now())
+  now_utc = datetime.utcnow()
+  now_wib = now_utc + timedelta(hours=7)
+  
+  today_start_wib = now_wib.replace(hour=0, minute=0, second=0, microsecond=0)
+  week_start_wib = today_start_wib - timedelta(days=now_wib.weekday())
+  month_start_wib = today_start_wib.replace(day=1)
 
-  conversations_today = db.query(ChatSession).filter(ChatSession.last_message_at >= today_start).count()
-  conversations_week = db.query(ChatSession).filter(ChatSession.last_message_at >= week_start).count()
-  conversations_month = db.query(ChatSession).filter(ChatSession.last_message_at >= month_start).count()
+  today_start_utc = today_start_wib - timedelta(hours=7)
+  week_start_utc = week_start_wib - timedelta(hours=7)
+  month_start_utc = month_start_wib - timedelta(hours=7)
+
+  conversations_today = db.query(ChatSession).filter(ChatSession.last_message_at >= today_start_utc).count()
+  conversations_week = db.query(ChatSession).filter(ChatSession.last_message_at >= week_start_utc).count()
+  conversations_month = db.query(ChatSession).filter(ChatSession.last_message_at >= month_start_utc).count()
   
   agent_performance = {
     "totalConversations": { "today": conversations_today, "week": conversations_week, "month": conversations_month },
@@ -124,11 +134,13 @@ def get_dashboard_analytics(db: Session = Depends(get_db)):
       "count": q.frequency
     })
 
+  wib_time_expr = ChatSession.last_message_at + timedelta(hours=7)
+
   today_traffic = db.query(
-    func.to_char(ChatSession.last_message_at, 'HH24:00').label('hour'),
+    func.to_char(wib_time_expr, 'HH24:00').label('hour'),
     func.count(ChatSession.session_id).label('count')
   ).filter(
-    ChatSession.last_message_at >= today_start
+    ChatSession.last_message_at >= today_start_utc
   ).group_by('hour').order_by('hour').all()
   
   today_chart = [{"name": t.hour, "total": t.count} for t in today_traffic]
@@ -136,11 +148,11 @@ def get_dashboard_analytics(db: Session = Depends(get_db)):
     today_chart = [{"name": "00:00", "total": 0}]
 
   week_traffic = db.query(
-    func.to_char(ChatSession.last_message_at, 'Dy').label('day'),
+    func.to_char(wib_time_expr, 'Dy').label('day'),
     func.count(ChatSession.session_id).label('count'),
-    func.extract('isodow', ChatSession.last_message_at).label('dow')
+    func.extract('isodow', wib_time_expr).label('dow')
   ).filter(
-    ChatSession.last_message_at >= week_start
+    ChatSession.last_message_at >= week_start_utc
   ).group_by('day', 'dow').order_by('dow').all()
   
   week_chart = [{"name": t.day, "total": t.count} for t in week_traffic]
@@ -148,10 +160,10 @@ def get_dashboard_analytics(db: Session = Depends(get_db)):
     week_chart = [{"name": "Mon", "total": 0}]
 
   month_traffic = db.query(
-    cast((func.extract('day', ChatSession.last_message_at) - 1) / 7 + 1, Integer).label('w'),
+    cast((func.extract('day', wib_time_expr) - 1) / 7 + 1, Integer).label('w'),
     func.count(ChatSession.session_id).label('count')
   ).filter(
-    ChatSession.last_message_at >= month_start
+    ChatSession.last_message_at >= month_start_utc
   ).group_by('w').order_by('w').all()
   
   month_chart = [{"name": f"W{t.w}", "total": t.count} for t in month_traffic]

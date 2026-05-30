@@ -3,7 +3,6 @@ from datetime import datetime
 from typing import Optional
 from fastapi import APIRouter, Depends, Header, HTTPException
 from sqlalchemy.orm import Session
-from sqlalchemy import func
 from app.db.session import get_db
 from app.db.models import ChatSession, ChatMessage
 from app.schemas.chat import ChatRequest, ChatInteractionResponse
@@ -11,6 +10,7 @@ from app.core.security import verify_token
 from app.services.agent import pmb_agent
 from google.adk.runners import InMemoryRunner
 from google.genai import types
+from app.utils.helpers import get_wib_now
 import asyncio
 import time
 
@@ -129,15 +129,15 @@ async def get_chat_session(
 
   active_user_id = str(user_id) if user_id else str(guest_uuid)
   adk_content = types.Content(
-      role="user",
-      parts=[types.Part(text=request.message)],
+    role="user",
+    parts=[types.Part(text=request.message)],
   )
 
   try:
       t_session = time.perf_counter()
       await get_or_create_session(
-          user_id=active_user_id,
-          session_id=session_id,
+        user_id=active_user_id,
+        session_id=session_id,
       )
       print(f"[TIMER] session_setup: {(time.perf_counter() - t_session)*1000:.0f}ms")
 
@@ -210,11 +210,11 @@ async def get_chat_session(
     response_time_ms=duration_ms,
     prompt_tokens=prompt_tokens,
     completion_tokens=completion_tokens,
-    sources=retrieved_sources,
   )
+
   db.add(model_msg)
   chat_session.total_messages += 1
-  chat_session.last_message_at = func.now()
+  chat_session.last_message_at = get_wib_now()
   db.commit()
 
   print(f"[TIMER] total_request: {duration_ms}ms")

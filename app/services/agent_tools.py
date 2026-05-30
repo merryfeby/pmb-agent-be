@@ -11,6 +11,7 @@ import asyncio
 from google.genai import types
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload 
+import difflib
 
 client = genai.Client()
 
