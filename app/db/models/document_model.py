@@ -24,7 +24,6 @@ class Document(Base):
   processing_status = Column(String(20), default="pending")
   chunk_count = Column(Integer, default=0)
   uploaded_by = Column(Integer, ForeignKey("users.user_id"))
-  last_used = Column(TIMESTAMP)
   created_at = Column(TIMESTAMP, server_default=func.now(), nullable=False)
   updated_at = Column(TIMESTAMP, server_default=func.now(), nullable=False)
   deleted_at = Column(TIMESTAMP)

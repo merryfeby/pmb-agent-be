@@ -23,8 +23,6 @@ class User(Base):
   avatar_url = Column(Text)
   role = Column(Integer, default=2)
   status = Column(Integer, default=1)
-  email_verified = Column(Boolean, default=False)
-  last_login = Column(TIMESTAMP)
   created_at = Column(TIMESTAMP, server_default=func.now(), nullable=False)
   updated_at = Column(TIMESTAMP, server_default=func.now(), nullable=False)
   deleted_at = Column(TIMESTAMP)

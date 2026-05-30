@@ -7,7 +7,6 @@ from sqlalchemy import (
   func
 )
 
-from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import relationship
 from pgvector.sqlalchemy import Vector
 from app.db.session import Base
@@ -24,7 +23,6 @@ class DocumentChunk(Base):
   chunk_text = Column(Text, nullable=False)
   embedding = Column(Vector(3072))
   chunk_order = Column(Integer)
-  chunk_metadata = Column(JSONB, default={})
   created_at = Column(TIMESTAMP, server_default=func.now(), nullable=False)
   document = relationship(
     "Document",

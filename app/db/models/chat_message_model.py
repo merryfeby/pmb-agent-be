@@ -24,9 +24,6 @@ class ChatMessage(Base):
   role = Column(String(10))
   content = Column(Text, nullable=False)
   response_time_ms = Column(Integer)
-  prompt_tokens = Column(Integer)
-  completion_tokens = Column(Integer)
-  sources = Column(JSONB)
   created_at = Column(TIMESTAMP, server_default=func.now(), nullable=False)
   
   session = relationship(

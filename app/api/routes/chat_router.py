@@ -123,9 +123,6 @@ async def get_chat_session(
   print(f"[TIMER] db_setup: {(time.perf_counter() - t_db)*1000:.0f}ms")
 
   agent_reply = "Maaf, agent sedang tidak dapat memberikan respons"
-  prompt_tokens = 0
-  completion_tokens = 0
-  retrieved_sources: list = []
 
   active_user_id = str(user_id) if user_id else str(guest_uuid)
   adk_content = types.Content(
@@ -170,11 +167,6 @@ async def get_chat_session(
               f"[TIMER] agent_reply: {(time.perf_counter() - t_agent)*1000:.0f}ms"
             )
 
-          if hasattr(event, "usage_metadata") and event.usage_metadata:
-            usage = event.usage_metadata
-            prompt_tokens = getattr(usage, "prompt_token_count", 0) or 0
-            completion_tokens = getattr(usage, "candidates_token_count", 0) or 0
-
       print(
         f"[TIMER] agent_total: {(time.perf_counter() - t_agent)*1000:.0f}ms"
         f" | events: {event_count}"
@@ -204,8 +196,6 @@ async def get_chat_session(
     role="model",
     content=agent_reply,
     response_time_ms=duration_ms,
-    prompt_tokens=prompt_tokens,
-    completion_tokens=completion_tokens,
   )
 
   db.add(model_msg)
@@ -217,7 +207,6 @@ async def get_chat_session(
 
   return {
     "reply": agent_reply,
-    "sources": retrieved_sources,
     "response_time_ms": duration_ms,
   }
 
