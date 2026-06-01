@@ -66,9 +66,7 @@ def get_user_chat_sessions(
 
     msgs = sorted(s.messages, key=lambda m: m.created_at)
 
-    actual_start = s.started_at
-    if not actual_start and msgs:
-      actual_start = msgs[0].created_at
+    actual_start = msgs[0].created_at
 
     if actual_start:
       start_date = (actual_start + timedelta(hours=7)).strftime("%d %B %Y")

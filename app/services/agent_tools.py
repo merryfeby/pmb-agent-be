@@ -2,7 +2,7 @@ import os
 from google import genai
 from google.genai import types
 from google.adk.tools import ToolContext
-from sqlalchemy import func
+from sqlalchemy import func, text
 from app.db.session import SessionLocal
 from app.db.models.document_chunk_model import DocumentChunk
 from app.db.models.most_asked_question_model import MostAskedQuestion
@@ -39,6 +39,7 @@ async def search_knowledge_base(tool_context: ToolContext, queries: list[str]) -
 
 		def _db_query():
 			with SessionLocal() as db:
+				embedding_str = "[" + ",".join(str(v) for v in query_vector) + "]"
 				return (
 				db.query(DocumentChunk)
 				.join(DocumentChunk.document)                   
@@ -47,8 +48,8 @@ async def search_knowledge_base(tool_context: ToolContext, queries: list[str]) -
 						Document.deleted_at.is_(None)
 					)
 				.options(selectinload(DocumentChunk.document))
-				.order_by(DocumentChunk.embedding.cosine_distance(query_vector))
-				.limit(3).all())
+				.order_by(text("embedding::halfvec(3072) <=> CAST(:vec AS halfvec(3072))").bindparams(vec=embedding_str))
+				.limit(5).all())
 		return await loop.run_in_executor(None, _db_query)
 
 	try:

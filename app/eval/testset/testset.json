@@ -1,0 +1,218 @@
+{
+  "version": "v3",
+  "created_date": "2026-06-01",
+  "dataset_name": "ISTTS_PMB_GroundTruth",
+  "total_cases": 30,
+  "test_cases": [
+    {
+      "id": "tc_001",
+      "question": "Apakah di ISTTS ada program fast track?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Iya, di ISTTS ada program fast track. Program fast track Merupakan program yang ditawarkan oleh ISTTS berupa percepatan S1 dan S2 dengan waktu tempuh studi 5 tahun, khusus program informatika."
+    },
+    {
+      "id": "tc_002",
+      "question": "Di mana lokasi kampus ISTTS berada?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Kampus ISTTS berlokasi di Surabaya dengan dua lokasi kampus. East Campus (Kampus Utama) berada di Jl. Ngagel Jaya Tengah No. 73-77, Surabaya, dan West Campus berada di Jl. Patimurra No. 3, Surabaya."
+    },
+    {
+      "id": "tc_003",
+      "question": "Sebutkan beberapa Unit Kegiatan Mahasiswa (UKM) yang populer di ISTTS.",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Maaf, informasi tentang Unit Kegiatan Mahasiswa atau UKM belum tersedia di basis pengetahuan kami. Silakan kunjungi website resmi PMB ISTTS di pmb.istts.ac.id untuk informasi lebih lanjut"
+    },
+    {
+      "id": "tc_004",
+      "question": "Kapan periode pendaftaran PMB ISTTS jalur reguler 1 pada tahun 2026 dibuka dan ditutup?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Periode pendaftaran PMB ISTTS Jalur Reguler I dibuka mulai bulan Januari 2026 dan ditutup pada bulan Maret 2026. Pendaftar pada jalur ini mendapatkan keuntungan potongan USP (Uang Sumbangan Pembangunan) sebesar 30%."
+    },
+    {
+      "id": "tc_005",
+      "question": "Jurusan S1 apa saja yang tersedia di ISTTS?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Program studi S1 yang tersedia di ISTTS adalah: S1 Informatika (tersedia kelas pagi dan kelas malam/profesional), S1 Sistem Informasi Bisnis, S1 Desain Komunikasi Visual atau DKV (tersedia kelas malam), S1 Smart Lifestyle Product Design, S1 Smart Industry and Digital Automation, S1 Smart Industrial Management, dan S1 Manajemen Bisnis Digital."
+    },
+    {
+      "id": "tc_006",
+      "question": "Apa itu beasiswa Program MBD?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Beasiswa Program MBD (Manajemen Bisnis Digital) adalah beasiswa khusus yang ditawarkan ISTTS bagi calon mahasiswa yang mendaftar pada program studi S1 Manajemen Bisnis Digital. Fasilitas beasiswa ini mencakup potongan 100% USP (Uang Sumbangan Pembangunan) dan potongan 50% biaya kuliah yang meliputi SPP dan SKS."
+    },
+    {
+      "id": "tc_007",
+      "question": "Kapan jalur terakhir pendaftaran berlangsung?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Jalur pendaftaran terakhir di ISTTS adalah Jalur Reguler III yang berlangsung dari bulan Juli 2026 hingga Agustus 2026, dengan keuntungan potongan USP sebesar 10%."
+    },
+    {
+      "id": "tc_008",
+      "question": "Dokumen apa saja yang wajib disiapkan untuk pendaftaran S1 di ISTTS?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Dokumen yang wajib disiapkan untuk pendaftaran S1 di ISTTS adalah: 1 file pas foto berwarna ukuran 4x6, scan rapor kelas X dan XI yang telah dilegalisir, scan Akte Kelahiran asli, scan Kartu Keluarga asli, dan scan KTP asli. Semua dokumen diunggah secara online melalui website pmb.istts.ac.id."
+    },
+    {
+      "id": "tc_009",
+      "question": "Berapa biaya pendaftaran untuk S1 PMB ISTTS?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Biaya administrasi pendaftaran untuk program S1 di ISTTS adalah sebesar Rp 400.000. Pembayaran dilakukan melalui transfer ke rekening Bank BCA nomor 788-081-5908 atas nama STTS, bersamaan dengan pembayaran angsuran pertama USP setelah menerima surat penerimaan."
+    },
+    {
+      "id": "tc_010",
+      "question": "Apakah ada tes masuk untuk calon mahasiswa S1 ISTTS?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Tidak ada tes masuk untuk pendaftaran S1 di ISTTS. Seleksi dilakukan berdasarkan penilaian nilai rapor kelas X dan XI yang diunggah saat pendaftaran online. Tes masuk berupa Test Potensi Akademik (TPA) dan English Competency Test (ECT) hanya berlaku untuk program S2."
+    },
+    {
+      "id": "tc_011",
+      "question": "Apa program studi terbaru di ISTTS?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Program studi terbaru yang resmi dibuka di ISTTS ada 3 program baru, yaitu S1 Smart Industrial Management dengan fokus Industrial System Optimization dan Business Intelligence, S1 Smart Industry and Digital Automation dengan fokus otomatisasi industri manufaktur menggunakan IoT dan AI, serta S1 Smart Lifestyle Product Design dengan fokus desain produk berbasis gaya hidup menggunakan teknologi digital fabrication dan AI."
+    },
+    {
+      "id": "tc_012",
+      "question": "Berapa biaya kuliah S1 hukum di ISTTS?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Maaf, informasi tentang biaya kuliah S1 hukum belum tersedia di basis pengetahuan kami. Silakan kunjungi website resmi PMB ISTTS di pmb.istts.ac.id untuk informasi lebih lanjut."
+    },
+    {
+      "id": "tc_013",
+      "question": "Berapa biaya SKS untuk jurusan S1 Sistem Informasi Bisnis?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Biaya per SKS untuk jurusan S1 Sistem Informasi Bisnis di ISTTS adalah Rp 750.000 per SKS. Dengan asumsi pengambilan 18 SKS per semester, total biaya SKS per semester adalah Rp 13.500.000."
+    },
+    {
+      "id": "tc_014",
+      "question": "S1 informatika semester 1 belajar apa saja",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Mata kuliah yang dipelajari pada semester 1 program S1 Informatika di ISTTS adalah Algorithms 1, Programming Fundamentals, Front-End Web Design, Introduction to Computer Organization, Digital System, dan Calculus."
+    },
+    {
+      "id": "tc_015",
+      "question": "Berapa biaya S3 di ISTTS?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Maaf, informasi tentang biaya S3 di ISTTS belum tersedia di basis pengetahuan kami. Silakan kunjungi website resmi PMB ISTTS di pmb.istts.ac.id untuk informasi lebih lanjut"
+    },
+    {
+      "id": "tc_016",
+      "question": "Apakah ada beasiswa untuk program internasional?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Ya, ISTTS menyediakan Beasiswa Program Internasional bagi calon mahasiswa yang memilih Program Internasional ke Australia, Belanda. Fasilitas beasiswa ini mencakup potongan 100% USP dan potongan 20% uang kuliah. Syaratnya adalah membuat surat permohonan dan memiliki nilai rata-rata rapor minimal 90."
+    },
+    {
+      "id": "tc_017",
+      "question": "Ada berapa jalur pendaftaran di ISTTS?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "ISTTS memiliki 5 jalur pendaftaran untuk PMB, yaitu: Jalur Prestasi I (Waktu pendaftaran: Agustus-Oktober 2025, keuntungan: potongan USP 50%), Jalur Prestasi II (Waktu pendaftaran: November-Desember 2025,keuntungan: potongan USP 40%), Jalur Reguler I (Waktu pendaftaran: Januari-Maret 2026,keuntungan: potongan USP 30%), Jalur Reguler II (Waktu pendaftaran: April-Juni 2026,keuntungan: potongan USP 20%), dan Jalur Reguler III (Waktu pendaftaran: Juli-Agustus 2026,keuntungan potongan USP 10%)."
+    },
+    {
+      "id": "tc_018",
+      "question": "Berapa potongan untuk beasiswa putra puteri guru?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Beasiswa Putra/Putri Guru di ISTTS memberikan potongan sebesar 50% USP (Uang Sumbangan Pembangunan) dan potongan 50% biaya kuliah yang mencakup SPP dan SKS.Beasiswa ini merupakan bentuk apresiasi ISTTS terhadap dedikasi para guru dalam dunia pendidikan."
+    },
+    {
+      "id": "tc_019",
+      "question": "Uang gedung apakah dapat di angsur?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Ya, uang gedung atau USP (Uang Sumbangan Pembangunan) di ISTTS dapat diangsur sebanyak 3 kali. Angsuran pertama wajib dibayarkan sebesar 50% dari total USP, dan sisa angsuran dapat dibayarkan setiap bulan setelah angsuran pertama. Pelunasan USP merupakan syarat wajib untuk dapat mengikuti kegiatan akademik."
+    },
+    {
+      "id": "tc_020",
+      "question": "Jurusan apa di ISTTS yang paling relevan untuk karir di bidang pengembangan game?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Jurusan yang paling relevan untuk karir di bidang pengembangan game di ISTTS adalah S1 Informatika untuk jalur Game Developer atau Game Programmer, karena mencakup mata kuliah seperti Artificial Intelligence, Multimedia and Extended Reality, dan algoritma pemrograman. Selain itu, S1 Desain Komunikasi Visual (DKV) relevan untuk jalur Game Artist atau Game Designer, karena mencakup desain karakter, animasi, 3D modeling, UI/UX, dan Visual Narrative Design (VINAD)."
+    },
+    {
+      "id": "tc_021",
+      "question": "Berapa biaya pendaftaran untuk S2 di ISTTS?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Biaya pendaftaran program S2 di ISTTS adalah Rp 500.000 untuk biaya formulir, ditambah Rp 200.000 untuk biaya Tes Potensi Akademik (TPA) dan English Competency Test (ECT/TOEFL), sehingga total biaya awal pendaftaran S2 adalah Rp 700.000."
+    },
+    {
+      "id": "tc_022",
+      "question": "Jika saya tertarik dengan Data Science, jurusan apa yang relevan di ISTTS?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Jurusan yang relevan untuk bidang Data Science di ISTTS adalah S1 Sistem Informasi Bisnis dengan program spesialisasi Data Science (DS), yang fokus pada analisis data, statistik, machine learning, dan pengambilan keputusan bisnis berbasis data. Selain itu, S1 Informatika program AI-ML (Artificial Intelligence and Machine Learning) juga relevan untuk sisi teknis Data Science seperti Deep Learning, Computer Vision, dan Natural Language Processing."
+    },
+    {
+      "id": "tc_023",
+      "question": "Apakah ada program internasional yang ditawarkan oleh ISTTS?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Ya, ISTTS menawarkan program internasional berupa International Dual Degree Program yang bekerja sama dengan beberapa universitas luar negeri, yaitu Swinburne University of Technology Australia (program BICT, skema 2+2 tahun), Skylane Higher Education Australia atau SHEA (program BIT, skema 2,5+1 tahun), serta Fontys University dan Saxion University of Applied Sciences Belanda (program BIT, skema 3+1 tahun). Lulusan akan mendapatkan dua gelar sekaligus."
+    },
+    {
+      "id": "tc_024",
+      "question": "Dokumen apa saja yang wajib disiapkan untuk pendaftaran S2 di ISTTS?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Dokumen wajib untuk pendaftaran S2 di ISTTS adalah: transkrip nilai S1 (scan asli dan legalisir), ijazah S1 (scan asli dan legalisir), pas foto berwarna 4x6 berlatar belakang merah dengan berjas hitam dan kemeja putih, scan KTP asli, scan Akte Kelahiran asli, scan Kartu Keluarga asli, dan surat rekomendasi minimal dari 2 orang (dari pimpinan instansi jika sudah bekerja, atau dari Kaprodi/Dosen Pembimbing/Wali jika fresh graduate)."
+    },
+    {
+      "id": "tc_025",
+      "question": "Berapa biaya kuliah per semester S1 di SIB?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Biaya kuliah per semester S1 Sistem Informasi Bisnis (SIB) di ISTTS dengan asumsi pengambilan 18 SKS adalah Rp 22.200.000. Rinciannya adalah SPP selama 6 bulan sebesar Rp 8.700.000 (Rp 1.450.000 per bulan) ditambah biaya SKS sebesar Rp 13.500.000 (18 SKS x Rp 750.000 per SKS)."
+    },
+    {
+      "id": "tc_026",
+      "question": "Bagaimana cara mendaftar sebagai mahasiswa baru di ISTTS?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Cara mendaftar sebagai mahasiswa baru di ISTTS adalah: pertama, lakukan pendaftaran online di website pmb.istts.ac.id; kedua, isi formulir pendaftaran dan angket penerimaan mahasiswa baru secara lengkap; ketiga, unggah berkas dokumen yang diperlukan (pas foto 4x6, rapor kelas X dan XI yang dilegalisir, Akte Kelahiran, Kartu Keluarga, dan KTP); keempat, bayar biaya administrasi pendaftaran sebesar Rp 400.000 untuk S1/D3 atau Rp 500.000 untuk S2 melalui transfer Bank BCA."
+    },
+    {
+      "id": "tc_027",
+      "question": "Apakah ISTTS menawarkan program studi jenjang D3? Jika ya, apa saja?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Ya, ISTTS menawarkan program studi jenjang D3 yaitu D3 Sistem Informasi dengan fokus Cloud and Networking. Program ini menghasilkan lulusan bergelar Ahli Madya Komputer (A.Md.Kom.) dan dapat diselesaikan dalam 3 tahun atau 6 semester."
+    },
+    {
+      "id": "tc_028",
+      "question": "Apakah ISTTS menawarkan program studi pascasarjana (S2 atau S3)?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Ya, ISTTS menawarkan program pascasarjana yaitu S2 Teknologi Informasi yang telah berdiri sejak tahun 2003 dengan akreditasi Baik Sekali dari LAM Infokom. Program ini bergelar Magister Komputer (M.Kom) dengan lama studi 1,5 tahun dan tersedia tiga spesialisasi: Artificial Intelligence, Information System, dan IT Utilization. ISTTS tidak memiliki program S3."
+    },
+    {
+      "id": "tc_029",
+      "question": "Berapa potongan USP untuk beasiswa minat dan bakat?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Beasiswa Minat dan Bakat ISTTS memberikan potongan USP yang berbeda berdasarkan kategori: kategori OSIS (aktif organisasi) mendapatkan potongan 100% USP dan 100% SPP, sedangkan kategori Lomba (prestasi kompetisi minimal juara tingkat kota) mendapatkan potongan 50% USP dan 100% SPP."
+    },
+    {
+      "id": "tc_030",
+      "question": "Berapa total biaya kuliah untuk semester pertama di jurusan Teknik Informatika, dengan asumsi mengambil 20 SKS tanpa biaya gedung?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Total biaya kuliah semester pertama S1 Informatika dengan 20 SKS tanpa biaya gedung (USP) adalah Rp 25.900.000. Rinciannya adalah SPP 6 bulan sebesar Rp 8.700.000 (Rp 1.450.000 per bulan) ditambah biaya SKS sebesar Rp 17.200.000 (20 SKS x Rp 860.000 per SKS)."
+    }
+  ]
+}

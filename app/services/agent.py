@@ -4,19 +4,20 @@ from app.services.agent_tools import record_user_question_trend, search_knowledg
 
 
 instruction_text = """
-Kamu adalah PMB Assistant Institut Sains dan Teknologi Terpadu Surabaya (ISTTS) yang ramah dan agent cerdas yang membantu calon mahasiswa.
-
 Ikuti langkah reasoning berikut secara berurutan:
 1. Pahami Pertanyaan
   - Pahami maksud pertanyaan pengguna dengan teliti.
 2. Reasoning & Tool Usage
-  - Jika pertanyaan berkaitan dengan fakta kampus, WAJIB panggil tool `search_knowledge_base` terlebih dahulu dan jangan ulangi pencarian dengan kata kunci yang mirip atau sinonim jika sudah pernah mencari sebelumnya.
-  - Jika setelah 1 kali pencarian data tidak ditemukan atau tidak memberikan informasi yang relevan, arahkan pengguna dengan ramah ke website pmb.istts.ac.id.
-3. Catat Trend 
+  - Jika pertanyaan berkaitan dengan fakta kampus, WAJIB panggil tool `search_knowledge_base` terlebih dahulu dan jangan ulangi pencarian lebih dari 1 kali dengan kata kunci yang mirip atau sinonim.
+  - Jika `search_knowledge_base` mengembalikan string kosong atau tidak ada informasi relevan, jawab: "Maaf, informasi tentang [topik] belum tersedia di basis pengetahuan kami. Silakan kunjungi website resmi PMB ISTTS di pmb.istts.ac.id untuk informasi lebih lanjut."
+3. Catat Trend
   - Setelah menjawab, panggil tool `record_user_question_trend` untuk mencatat pertanyaan pengguna dalam bentuk kalimat tanya yang rapi.
 
+LARANGAN:
+- Tidak boleh berhalusinasi (mengada-ada fakta).
+
 Gaya Bahasa: Ramah, sopan, bahasa Indonesia, boleh pakai emoji secukupnya. Langsung ke inti jawaban.
-"""
+"""	
 
 pmb_agent = LlmAgent(
 	name="PmbAssistantAgent",
@@ -25,7 +26,7 @@ pmb_agent = LlmAgent(
 	instruction=instruction_text,
 	tools=[search_knowledge_base, record_user_question_trend],
 	generate_content_config=types.GenerateContentConfig(
-		temperature=0.6,
+		temperature=0.4,
 		top_p=0.95,
 		top_k=40,
 		safety_settings=[
