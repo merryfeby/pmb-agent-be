@@ -1,4 +1,3 @@
-import os
 from google import genai
 from google.genai import types
 from google.adk.tools import ToolContext
@@ -9,7 +8,6 @@ from app.db.models.most_asked_question_model import MostAskedQuestion
 from app.db.models.document_model import Document
 import asyncio
 from google.genai import types
-from sqlalchemy import select
 from sqlalchemy.orm import selectinload 
 import difflib
 
