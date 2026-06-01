@@ -1,6 +1,6 @@
 from datetime import timedelta
 from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy import func
+from sqlalchemy import func, and_
 from sqlalchemy.orm import Session, joinedload
 from typing import List, Optional
 from app.db.session import get_db
@@ -11,41 +11,72 @@ router = APIRouter(prefix="/api/admin/chats", tags=["Admin Chats"])
 
 @router.get("/history", response_model=List[ChatSessionResponse])
 def get_chat_history(db: Session = Depends(get_db)):
-  subquery = (
-    db.query(
-      ChatSession.user_id,
-      func.max(ChatSession.last_message_at).label("latest_time"))
-    .filter(ChatSession.user_id.isnot(None))
-    .group_by(ChatSession.user_id)
-    .subquery()
-  )
-  sessions = (
-    db.query(ChatSession)
-    .join(
-      subquery,
-      (ChatSession.user_id == subquery.c.user_id) &
-      (ChatSession.last_message_at == subquery.c.latest_time))
-    .options(joinedload(ChatSession.user))
-    .order_by(ChatSession.last_message_at.desc())
-    .all()
-  )
+	subquery = (
+		db.query(
+			ChatSession.user_id,
+			func.max(ChatSession.last_message_at).label("latest_time")
+		)
+		.filter(ChatSession.user_id.isnot(None))
+		.group_by(ChatSession.user_id)
+		.subquery()
+	)
 
-  result = []
+	registered_sessions = (
+		db.query(ChatSession)
+		.join(
+			subquery,
+			and_(
+				ChatSession.user_id == subquery.c.user_id,
+				ChatSession.last_message_at == subquery.c.latest_time
+			)
+		)
+		.options(joinedload(ChatSession.user))
+		.all()
+	)
 
-  for s in sessions:
-    u_name = s.user.name or s.user.username or "Registered User"
-    result.append({
-      "id": str(s.session_uuid),
-      "user_id": s.user_id,
-      "guest_id": None,
-      "user": u_name,
-      "email": s.user.email,
-      "type": "Registered",
-      "time": (
-          s.last_message_at + timedelta(hours=7)
-      ).strftime("%Y-%m-%d %H:%M")
-    })
-  return result
+	guest_sessions = (
+		db.query(ChatSession)
+		.filter(ChatSession.user_id.is_(None))
+		.order_by(ChatSession.last_message_at.desc())
+		.all()
+	)
+
+	all_sessions = registered_sessions + guest_sessions
+
+	all_sessions.sort(
+		key=lambda x: x.last_message_at or datetime.min,
+		reverse=True
+	)
+
+	result = []
+
+	for s in all_sessions:
+
+		if s.user_id and s.user:
+			u_name = s.user.name or s.user.username or "Registered User"
+			u_email = s.user.email
+			u_type = "Registered"
+		else:
+			short_id = str(s.guest_id).split('-')[0].upper() if s.guest_id else "UNKNOWN"
+			u_name = f"Guest-{short_id}"
+			u_email = "-"
+			u_type = "Guest"
+
+		time_str = (
+			s.last_message_at + timedelta(hours=7)
+		).strftime("%Y-%m-%d %H:%M") if s.last_message_at else "-"
+
+		result.append({
+			"id": str(s.session_uuid),
+			"user_id": s.user_id,
+			"guest_id": str(s.guest_id) if s.guest_id else None,
+			"user": u_name,
+			"email": u_email,
+			"type": u_type,
+			"time": time_str
+		})
+
+	return result
 
 @router.get("/sessions", response_model=List[ChatSessionDetail])
 def get_user_chat_sessions(
