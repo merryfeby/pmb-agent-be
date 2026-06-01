@@ -23,7 +23,7 @@ ALLOWED_TYPES = [
   "image/webp"
 ]
 
-@router.get("/", response_model=DocumentListResponse)
+@router.get("/getAll", response_model=DocumentListResponse)
 def get_all_documents(
   search: Optional[str] = None,
   type: Optional[str] = None,
