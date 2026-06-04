@@ -5,3 +5,4 @@ chroma_db/
 uploaded_docs/
 .env
 *.pyc
+env.yaml
