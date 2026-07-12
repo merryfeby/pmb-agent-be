@@ -89,7 +89,7 @@ def record_user_question_trend(tool_context: ToolContext, question_text: str) ->
 	
 	clean_question = question_text.strip()
 	if not clean_question:
-		return "Gagal: Teks pertanyaan kosong."
+		return "Failed to record trend: question is empty after stripping whitespace"
 
 	try:
 		with SessionLocal() as db:

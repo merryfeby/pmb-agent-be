@@ -100,7 +100,6 @@ def google_auth(data: GoogleAuthRequest, db: Session = Depends(get_db)):
 			password="",
 			avatar_url=avatar_url,
 			role=2,
-			email_verified=True,
 			created_at=get_wib_now()
 		)
 		db.add(user)
