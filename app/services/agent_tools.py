@@ -11,6 +11,23 @@ import difflib
 
 client = genai.Client()
 
+def _log_embedding_usage(token_count: int) -> None:
+  try:
+    with SessionLocal() as db:
+      log_entry = TokenUsageLog(
+        session_id="embedding",
+        user_id=None,
+        agent_name="embedding",
+        model_name="gemini-embedding-2",
+        prompt_tokens=token_count,
+        candidates_tokens=0,
+        total_tokens=token_count,
+      )
+      db.add(log_entry)
+      db.commit()
+  except Exception as e:
+    print(f"[ERROR] _log_embedding_usage: {e}")
+
 
 async def search_knowledge_base(tool_context: ToolContext, queries: list[str]) -> str:
   """
@@ -33,6 +50,18 @@ async def search_knowledge_base(tool_context: ToolContext, queries: list[str]) -
       ),
     )
     query_vector = response.embeddings[0].values
+
+    async def _track_embedding_tokens():
+      try:
+        count_response = await loop.run_in_executor(
+          None,
+          lambda: client.models.count_tokens(model="gemini-embedding-2", contents=query),
+        )
+        await asyncio.to_thread(_log_embedding_usage, count_response.total_tokens)
+      except Exception as e:
+        print(f"[ERROR] track embedding tokens: {e}")
+
+    asyncio.create_task(_track_embedding_tokens())
 
     def _db_query():
       with SessionLocal() as db:

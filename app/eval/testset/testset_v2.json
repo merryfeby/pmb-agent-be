@@ -1,0 +1,44 @@
+{
+  "version": "v3",
+  "created_date": "2026-06-01",
+  "dataset_name": "ISTTS_PMB_GroundTruth",
+  "total_cases": 30,
+  "test_cases": [
+    {
+      "id": "tc_001",
+      "question": "Apakah di ISTTS ada program fast track?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Iya, di ISTTS ada program fast track. Program fast track Merupakan program yang ditawarkan oleh ISTTS berupa percepatan S1 dan S2 dengan waktu tempuh studi 5 tahun, khusus program informatika."
+    },
+    {
+      "id": "tc_002",
+      "question": "Di mana lokasi kampus ISTTS berada?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Kampus ISTTS berlokasi di Surabaya dengan dua lokasi kampus. East Campus (Kampus Utama) berada di Jl. Ngagel Jaya Tengah No. 73-77, Surabaya, dan West Campus berada di Jl. Patimurra No. 3, Surabaya."
+    },
+    {
+      "id": "tc_003",
+      "question": "Sebutkan beberapa Unit Kegiatan Mahasiswa (UKM) yang populer di ISTTS.",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Maaf, informasi tentang Unit Kegiatan Mahasiswa atau UKM belum tersedia di basis pengetahuan kami. Silakan kunjungi website resmi PMB ISTTS di pmb.istts.ac.id untuk informasi lebih lanjut"
+    },
+    {
+      "id": "tc_004",
+      "question": "Kapan periode pendaftaran PMB ISTTS jalur reguler 1 pada tahun 2026 dibuka dan ditutup?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Periode pendaftaran PMB ISTTS Jalur Reguler I dibuka mulai bulan Januari 2026 dan ditutup pada bulan Maret 2026. Pendaftar pada jalur ini mendapatkan keuntungan potongan USP (Uang Sumbangan Pembangunan) sebesar 30%."
+    },
+    {
+      "id": "tc_005",
+      "question": "Jurusan S1 apa saja yang tersedia di ISTTS?",
+      "answer": "",
+      "contexts": [],
+      "ground_truth": "Program studi S1 yang tersedia di ISTTS adalah: S1 Informatika (tersedia kelas pagi dan kelas malam/profesional), S1 Sistem Informasi Bisnis, S1 Desain Komunikasi Visual atau DKV (tersedia kelas malam), S1 Smart Lifestyle Product Design, S1 Smart Industry and Digital Automation, S1 Smart Industrial Management, dan S1 Manajemen Bisnis Digital."
+    }
+  ]
+}
+    

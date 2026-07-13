@@ -4,7 +4,7 @@ import io
 import docx
 from google import genai
 from google.genai import types
-from app.db.models import Document
+from app.db.models import Document, TokenUsageLog
 from app.db.supabase import supabase
 from app.db.session import SessionLocal
 import traceback
@@ -15,6 +15,23 @@ if GOOGLE_API_KEY:
 else:
   print("WARNING: GOOGLE_API_KEY isn't set in .env")
   client = None
+
+def _log_ingestion_usage(agent_name: str, model_name: str, prompt_tokens: int, candidates_tokens: int = 0) -> None:
+  try:
+    with SessionLocal() as db:
+      log_entry = TokenUsageLog(
+        session_id="ingestion",
+        user_id=None,
+        agent_name=agent_name,
+        model_name=model_name,
+        prompt_tokens=prompt_tokens,
+        candidates_tokens=candidates_tokens,
+        total_tokens=prompt_tokens + candidates_tokens,
+      )
+      db.add(log_entry)
+      db.commit()
+  except Exception as e:
+    print(f"[ERROR] _log_ingestion_usage: {e}")
 
 def native_chunking(text: str, chunk_size: int = 1000, overlap: int = 200):
   chunks = []
@@ -52,6 +69,12 @@ async def process_data_ingestion(doc_id: int, file_content: bytes, doc_type: str
               ]
             )
             page_text = response_ocr.text
+            if response_ocr.usage_metadata:
+              _log_ingestion_usage(
+                "ingestion_ocr", "gemini-3.5-flash",
+                response_ocr.usage_metadata.prompt_token_count or 0,
+                response_ocr.usage_metadata.candidates_token_count or 0,
+              )
           except Exception as e:
             print(f"[Ingestion] OCR Failed at page {page_num}: {e}")
             continue
@@ -87,6 +110,14 @@ async def process_data_ingestion(doc_id: int, file_content: bytes, doc_type: str
       )
       
       full_text = response_ocr.text
+
+      if response_ocr.usage_metadata:
+        _log_ingestion_usage(
+          "ingestion_ocr", "gemini-3.5-flash",
+          response_ocr.usage_metadata.prompt_token_count or 0,
+          response_ocr.usage_metadata.candidates_token_count or 0,
+        )
+      
       if full_text and full_text.strip():
         chunks.extend(native_chunking(full_text))
 
@@ -117,6 +148,15 @@ async def process_data_ingestion(doc_id: int, file_content: bytes, doc_type: str
         contents=chunk_text,
         config=types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT")
       )
+
+      try:
+        count_response = client.models.count_tokens(
+          model="gemini-embedding-2",
+          contents=chunk_text,
+        )
+        _log_ingestion_usage("ingestion_embedding", "gemini-embedding-2", count_response.total_tokens)
+      except Exception as e:
+        print(f"[WARN] count_tokens for chunk embedding failed: {e}")
       
       records_to_insert.append({
         "doc_id": doc_id,

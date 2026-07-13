@@ -16,7 +16,7 @@ from ragas.dataset_schema import SingleTurnSample, EvaluationDataset
 from ragas import evaluate
 from ragas.run_config import RunConfig
 
-OUTPUT_FILE = "ragas_result.csv"
+OUTPUT_FILE = "ragas_result3.csv"
 DELAY_BETWEEN_SAMPLES = 15
 
 api_key = os.environ.get("GOOGLE_API_KEY")
@@ -38,7 +38,7 @@ ragas_llm = LangchainLLMWrapper(llm_raw)
 ragas_embeddings = LangchainEmbeddingsWrapper(embeddings_raw)
 print("✅ Ready!")
 
-file_path = Path(__file__).parent / "testset" / "testset_with_answer.json"
+file_path = Path(__file__).parent / "testset" / "testset_with_answer2.json"
 if not file_path.exists():
   raise FileNotFoundError(f"Testset not found: {file_path}")
 
